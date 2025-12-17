@@ -9,18 +9,14 @@ def create_and_run_application():
     data_repository = ChatbotDataRepository()
     preprocessor = NLPPreprocessor()
     ml_model = ChatbotMLModel(data_repository, preprocessor)
-
     print("Training ML Model...")
     model_accuracy = ml_model.train()
     print(f"Model trained successfully! Accuracy: {model_accuracy:.2f}%")
-
     print("Initializing GUI...")
     root = tk.Tk()
     view = ChatbotView(root, model_accuracy)
-
     print("Initializing Controller...")
     controller = ChatbotController(view, ml_model)
-
     print("Starting application...")
     print("-" * 50)
     controller.run()
